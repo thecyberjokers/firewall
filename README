@@ -1,0 +1,24 @@
+# JokerWall
+
+Small host firewall for Linux (Kali/Debian/Parrot), built on nftables.
+
+## Install
+    sudo apt install nftables
+
+## Use
+    sudo python3 jokerwall.py allow 22 --from 192.168.1.0/24
+    sudo python3 jokerwall.py block 203.0.113.5
+    python3 jokerwall.py preview
+    sudo python3 jokerwall.py apply      # type 'yes' within 30s, else rollback
+
+Other commands: `deny`, `unblock`, `list`, `status`, `off`, `load`.
+
+## Defaults
+- Incoming: dropped unless allowed. Outgoing: allowed, except blocked IPs.
+- Forwarding: dropped. This can break Docker, VM NAT and VPN routing.
+- Rules do not survive a reboot unless you run `load` from a boot service.
+- Only JokerWall's own table is changed. Other firewalls' drop rules still apply.
+
+## Disclaimer
+Use only on systems you own or are authorised to manage. Test with console
+access available, not only over SSH. Provided without warranty.
