@@ -6,10 +6,10 @@ Small host firewall for Linux (Kali/Debian/Parrot), built on nftables.
     sudo apt install nftables
 
 ## Use
-    sudo python3 jokerwall.py allow 22 --from 192.168.1.0/24
-    sudo python3 jokerwall.py block 203.0.113.5
-    python3 jokerwall.py preview
-    sudo python3 jokerwall.py apply      # type 'yes' within 30s, else rollback
+    sudo python3 main.py allow 22 --from 192.168.1.0/24
+    sudo python3 main.py block 203.0.113.5
+    python3 main.py preview
+    sudo python3 main.py apply      # type 'yes' within 30s, else rollback
 
 Other commands: `deny`, `unblock`, `list`, `status`, `off`, `load`.
 
